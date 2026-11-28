@@ -591,3 +591,50 @@ class ChessVar:
             self.capture(end_position)
             self._turn += 1
             return True
+    
+    def print_game_state(self):
+        "Allows user to see game state."
+        return print(self._game_state)
+
+def display_menu():
+    print("""\nType in the number for what you'd like to do.
+    1. Make a move
+    2. See the board
+    3. Quit the game
+    """)
+
+def play_game():
+    game = ChessVar()
+
+    print("Welcome to atomic chess, good luck!")
+    print("Rule: When making a move, type in the starting and ending sqaure by their alphabetic and numeric coordinates.")
+    print("Ex: e2, e4\n")
+    game.print_board()
+
+    while True:
+
+        display_menu()
+        option = input("What would you like to do?\n")
+
+        if option == "1":
+            start = input("Enter the square you are moving from (start square): ")
+            end = input("Enter the square you are moving to (end square): ")
+            move = game.make_move(start, end)
+            if not move:
+                print("That move was not allowed, try again.\n")
+        elif option == "2":
+            game.print_board()
+        elif option == "3":
+            print("Goodbye.")
+            break
+        else:
+            print("Not a valid option, try again.\n")
+
+        if game.get_game_state() != "UNFINISHED":
+            print("\n")
+            game.print_game_state()
+            print("Good game!")
+            break
+
+if __name__ == "__main__":
+    play_game()
