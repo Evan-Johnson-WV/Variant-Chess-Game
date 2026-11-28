@@ -7,7 +7,7 @@ Pieces move the same way as in regular chess.
 When a piece makes a capture, the captured piece "explodes". When this happens, any pieces that are placed in any of the 8 immediate surrounding squares gets "blown up" and removed from the game. Pawns are the only pieces immune to the explosion, and are not removed from the board.
 Win the game by capturing the enemy king, or by capturing a piece close enough to the king to make it "blow up".
 
-## How to run program.
+## How to run program:
 
 ### 1. Through terminal
 Place ChessVar.py file in your desired directory
